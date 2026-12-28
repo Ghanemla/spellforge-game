@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spellforge</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Build your own spells and take them into a ruined library. Play free in the browser, on Windows or on Android.">
+<meta name="theme-color" content="#121015">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Spellforge"><meta property="og:description" content="Build your own spells and take them into a ruined library."><meta property="og:image" content="https://ghanemla.github.io/spellforge-game/images/fight.png">
+<style>
+@font-face{font-family:Jersey;src:url(images/jersey.woff2);font-display:swap}
+@font-face{font-family:Alegreya;src:url(images/alegreya.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#121015;color:#d9ccb1;font:1.2rem/1.5 Alegreya,Georgia,serif}
+main{max-width:62rem;margin:0 auto;padding:clamp(1.5rem,5vw,4rem) max(1.1rem,env(safe-area-inset-left)) 3rem}
+h1,h2,.b{font-family:Jersey,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(3.4rem,13vw,6.5rem);color:#ecdfc2}
+h2{font-size:2.1rem;color:#d4ac5c;margin:3rem 0 .8rem}
+p{margin:.6rem 0;max-width:38rem}
+img{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid #8b6f42}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:.4rem 1.4rem;font-size:1.6rem;text-decoration:none;color:#ecdfc2;background:#2e2930;border:2px solid #8b6f42}
+.b.play{background:#d4ac5c;border-color:#ecdfc2;color:#121015;font-size:2rem;margin:1rem 0 2rem;padding:.5rem 2.4rem}
+.b:hover{border-color:#ecdfc2}.b:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.get{border-top:1px solid #4d4234;padding:1.1rem 0;display:grid;grid-template-columns:1fr auto;gap:.4rem 1.5rem;align-items:center}
+.get p{margin:0}.get strong{font:400 1.5rem/1.2 Jersey,sans-serif;color:#ecdfc2}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem}
+a{color:#d4ac5c}footer{margin-top:3rem;border-top:1px solid #4d4234;padding-top:1rem;font-size:1rem;color:#a1947c}
+@media(max-width:620px){.get,.shots{grid-template-columns:1fr}.get .b,.b.play{width:100%}}
+</style>
+</head>
+<body><main>
+<h1>Spellforge</h1>
+<p>Build your own spells from runes, take them down into a ruined library, and see how deep you get. If you fall, you lose what you found. If you go home in time, you keep it.</p>
+<a class="b play" href="play/">Play in the browser</a>
+<img src="images/fight.png" width="1280" height="720" alt="A mage casting spells at enemies in a pixel art chamber">
+<h2>Install it</h2>
+<div class="get"><p><strong>Android</strong><br>Open the file on your phone or tablet and allow the installation when asked.</p><a class="b" href="downloads/Spellforge-Android.apk" download>Get the APK</a></div>
+<div class="get"><p><strong>Windows 10 and 11</strong><br>If Windows says it does not know the publisher, choose More info, then Run anyway. The installer has no paid certificate.</p><a class="b" href="downloads/Spellforge-Windows-Setup.exe" download>Get the installer</a></div>
+<div class="get"><p><strong>iPhone, iPad, Mac and Linux</strong><br>Open the browser version, then choose Add to Home Screen or Install in your browser's menu. It works offline after that.</p><a class="b" href="play/">Open it</a></div>
+<h2>New here?</h2>
+<p>Choose Teach me when you start. The lesson covers fighting, making spells and everything else. Touch, keyboard and mouse, and controllers all work.</p>
+<p>There are no accounts, no ads and no tracking. Your save stays on your device, and Settings can export it to move it to another one.</p>
+<div class="shots"><img src="images/loom.png" width="1280" height="720" alt="The Arcane Loom, where runes are placed around a spell" loading="lazy"><img src="images/sanctuary.png" width="1280" height="720" alt="The Sanctuary, the hero's home between expeditions" loading="lazy"></div>
+<footer>Version 1.0.0. <a href="FONT_LICENSES.txt">Font licences</a></footer>
+</main></body>
+</html>
