@@ -19,7 +19,7 @@ h1{font-size:clamp(3.4rem,13vw,6.5rem);color:#ecdfc2}
 h2{font-size:2.1rem;color:#d4ac5c;margin:3rem 0 .8rem}
 p{margin:.6rem 0;max-width:38rem}
 img{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid #8b6f42}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:.4rem 1.4rem;font-size:1.6rem;text-decoration:none;color:#ecdfc2;background:#2e2930;border:2px solid #8b6f42}
+.b{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:.4rem 1.4rem;font-size:1.6rem;text-decoration:none;color:#ecdfc2;background:#2e2930;border:2px solid #8b6f42}
 .b.play{background:#d4ac5c;border-color:#ecdfc2;color:#121015;font-size:2rem;margin:1rem 0 2rem;padding:.5rem 2.4rem}
 .b:hover{border-color:#ecdfc2}.b:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .get{border-top:1px solid #4d4234;padding:1.1rem 0;display:grid;grid-template-columns:1fr auto;gap:.4rem 1.5rem;align-items:center}
@@ -36,12 +36,30 @@ a{color:#d4ac5c}footer{margin-top:3rem;border-top:1px solid #4d4234;padding-top:
 <img src="images/fight.png" width="1280" height="720" alt="A mage casting spells at enemies in a pixel art chamber">
 <h2>Install it</h2>
 <div class="get"><p><strong>Android</strong><br>Open the file on your phone or tablet and allow the installation when asked.</p><a class="b" href="downloads/Spellforge-Android.apk" download>Get the APK</a></div>
-<div class="get"><p><strong>Windows 10 and 11</strong><br>If Windows says it does not know the publisher, choose More info, then Run anyway. The installer has no paid certificate.</p><a class="b" href="downloads/Spellforge-Windows-Setup.exe" download>Get the installer</a></div>
+<div class="get"><p><strong>Windows 10 and 11</strong><br>If Windows says it does not know the publisher, choose More info, then Run anyway. The installer has no paid certificate. 118 MB.</p><button class="b" id="win" type="button">Get the installer</button></div>
 <div class="get"><p><strong>iPhone, iPad, Mac and Linux</strong><br>Open the browser version, then choose Add to Home Screen or Install in your browser's menu. It works offline after that.</p><a class="b" href="play/">Open it</a></div>
 <h2>New here?</h2>
 <p>Choose Teach me when you start. The lesson covers fighting, making spells and everything else. Touch, keyboard and mouse, and controllers all work.</p>
 <p>There are no accounts, no ads and no tracking. Your save stays on your device, and Settings can export it to move it to another one.</p>
 <div class="shots"><img src="images/loom.png" width="1280" height="720" alt="The Arcane Loom, where runes are placed around a spell" loading="lazy"><img src="images/sanctuary.png" width="1280" height="720" alt="The Sanctuary, the hero's home between expeditions" loading="lazy"></div>
 <footer>Version 1.1.0. <a href="FONT_LICENSES.txt">Font licences</a>, <a href="SOUND_LICENSES.txt">sound licences</a></footer>
-</main></body>
+</main>
+<script>
+// GitHub takes no file over 100 MB, so the installer lies here in parts. They are joined in the browser and checked before they are saved.
+const PARTS = 3, SIZE = 118373369, SHA = '8e93310cc5c8cfac5cac9096af973aceb0576a8b5c80e5b8c6b00dd7375518d2', win = document.getElementById('win');
+win.onclick = async () => {
+  win.disabled = true; let got = 0;
+  try {
+    const all = new Uint8Array(SIZE);
+    for (let i = 0; i < PARTS; i++) {
+      const r = await fetch('downloads/Spellforge-Windows-Setup.part' + i + '?v=1.1.0'); if (!r.ok) throw 0;
+      for (const d = r.body.getReader(); ;) { const { done, value } = await d.read(); if (done) break; all.set(value, got); got += value.length; win.textContent = Math.floor(got / SIZE * 100) + '%'; }
+    }
+    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', all))].map((b) => b.toString(16).padStart(2, '0')).join(''); if (h !== SHA) throw 0;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([all], { type: 'application/octet-stream' })); a.download = 'Spellforge-Windows-Setup.exe'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 600000); win.textContent = 'Saved';
+  } catch { win.textContent = 'Failed, try again'; }
+  win.disabled = false;
+};
+</script>
+</body>
 </html>

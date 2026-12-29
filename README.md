@@ -7,7 +7,7 @@ Build your own spells from runes, take them down into a ruined library, and see 
 | For | Get it |
 |---|---|
 | Android | [Spellforge-Android.apk](https://github.com/Ghanemla/spellforge-game/raw/main/downloads/Spellforge-Android.apk). Open it on the device and allow the installation |
-| Windows 10 and 11 | [Spellforge-Windows-Setup.exe](https://github.com/Ghanemla/spellforge-game/raw/main/downloads/Spellforge-Windows-Setup.exe). If Windows does not know the publisher, choose *More info*, then *Run anyway* |
+| Windows 10 and 11 | Choose *Get the installer* on [the website](https://ghanemla.github.io/spellforge-game/). If Windows does not know the publisher, choose *More info*, then *Run anyway* |
 | iPhone, iPad, Mac, Linux | Open the browser version and choose *Add to Home Screen* or *Install* in the browser's menu |
 
 ![A fight in Spellforge](images/fight.png)
