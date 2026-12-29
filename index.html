@@ -42,7 +42,7 @@ a{color:#d4ac5c}footer{margin-top:3rem;border-top:1px solid #4d4234;padding-top:
 <p>Choose Teach me when you start. The lesson covers fighting, making spells and everything else. Touch, keyboard and mouse, and controllers all work.</p>
 <p>There are no accounts, no ads and no tracking. Your save stays on your device, and Settings can export it to move it to another one.</p>
 <div class="shots"><img src="images/loom.png" width="1280" height="720" alt="The Arcane Loom, where runes are placed around a spell" loading="lazy"><img src="images/sanctuary.png" width="1280" height="720" alt="The Sanctuary, the hero's home between expeditions" loading="lazy"></div>
-<footer>Version 1.2.0 in the browser and for Android. The Windows installer is 1.1.0 until the new one is ready. <a href="FONT_LICENSES.txt">Font licences</a>, <a href="SOUND_LICENSES.txt">sound licences</a></footer>
+<footer>Version 1.2.0. <a href="FONT_LICENSES.txt">Font licences</a>, <a href="SOUND_LICENSES.txt">sound licences</a></footer>
 </main>
 <script>
 // Someone who played before has the game saved in the browser. Version 1.1.0 and older open that copy even after an update, so it is renewed from here.
@@ -53,13 +53,13 @@ const play = document.getElementById('play'), fresh = (async () => {
 play.onclick = async (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const t = setTimeout(() => { play.textContent = 'Updating'; }, 300); await Promise.race([fresh, new Promise((ok) => setTimeout(ok, 20000))]); clearTimeout(t); play.textContent = 'Play in the browser'; location.href = play.href; };
 
 // GitHub takes no file over 100 MB, so the installer lies here in parts. They are joined in the browser and checked before they are saved.
-const PARTS = 3, SIZE = 118373369, SHA = '8e93310cc5c8cfac5cac9096af973aceb0576a8b5c80e5b8c6b00dd7375518d2', win = document.getElementById('win');
+const PARTS = 3, SIZE = 109468540, SHA = 'ce0552c4ed17f2365ec538a30269aa6c0dccc5cdf41bebc9196ff6134f3adda7', win = document.getElementById('win');
 win.onclick = async () => {
   win.disabled = true; let got = 0;
   try {
     const all = new Uint8Array(SIZE);
     for (let i = 0; i < PARTS; i++) {
-      const r = await fetch('downloads/Spellforge-Windows-Setup.part' + i + '?v=1.1.0'); if (!r.ok) throw 0;
+      const r = await fetch('downloads/Spellforge-Windows-Setup.part' + i + '?v=1.2.0'); if (!r.ok) throw 0;
       for (const d = r.body.getReader(); ;) { const { done, value } = await d.read(); if (done) break; all.set(value, got); got += value.length; win.textContent = Math.floor(got / SIZE * 100) + '%'; }
     }
     const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', all))].map((b) => b.toString(16).padStart(2, '0')).join(''); if (h !== SHA) throw 0;
