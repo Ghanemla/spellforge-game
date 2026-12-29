@@ -32,7 +32,7 @@ a{color:#d4ac5c}footer{margin-top:3rem;border-top:1px solid #4d4234;padding-top:
 <body><main>
 <h1>Spellforge</h1>
 <p>Build your own spells from runes, take them down into a ruined library, and see how deep you get. If you fall, you lose what you found. If you go home in time, you keep it.</p>
-<a class="b play" href="play/">Play in the browser</a>
+<a class="b play" id="play" href="play/">Play in the browser</a>
 <img src="images/fight.png" width="1280" height="720" alt="A mage casting spells at enemies in a pixel art chamber">
 <h2>Install it</h2>
 <div class="get"><p><strong>Android</strong><br>Open the file on your phone or tablet and allow the installation when asked.</p><a class="b" href="downloads/Spellforge-Android.apk" download>Get the APK</a></div>
@@ -45,6 +45,13 @@ a{color:#d4ac5c}footer{margin-top:3rem;border-top:1px solid #4d4234;padding-top:
 <footer>Version 1.1.0. <a href="FONT_LICENSES.txt">Font licences</a>, <a href="SOUND_LICENSES.txt">sound licences</a></footer>
 </main>
 <script>
+// Someone who played before has the game saved in the browser. Version 1.1.0 and older open that copy even after an update, so it is renewed from here.
+const play = document.getElementById('play'), fresh = (async () => {
+  const r = await navigator.serviceWorker?.getRegistration('play/'); if (!r) return; await r.update(); const w = r.installing ?? r.waiting; if (!w) return;
+  await new Promise((ok) => { const f = () => /activated|redundant/.test(w.state) && ok(); w.addEventListener('statechange', f); f(); });
+})().catch(() => {});
+play.onclick = async (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const t = setTimeout(() => { play.textContent = 'Updating'; }, 300); await Promise.race([fresh, new Promise((ok) => setTimeout(ok, 20000))]); clearTimeout(t); play.textContent = 'Play in the browser'; location.href = play.href; };
+
 // GitHub takes no file over 100 MB, so the installer lies here in parts. They are joined in the browser and checked before they are saved.
 const PARTS = 3, SIZE = 118373369, SHA = '8e93310cc5c8cfac5cac9096af973aceb0576a8b5c80e5b8c6b00dd7375518d2', win = document.getElementById('win');
 win.onclick = async () => {
