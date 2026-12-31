@@ -7,7 +7,7 @@
 <meta name="description" content="Build your own spells and take them into a ruined library. Play free in the browser, on Windows or on Android.">
 <meta name="theme-color" content="#0f0b16">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
-<meta property="og:title" content="Spellforge"><meta property="og:description" content="The number of spells you can build has 270 digits. Play free in the browser, on Windows or on Android."><meta property="og:image" content="https://ghanemla.github.io/spellforge-game/images/fight.png">
+<meta property="og:title" content="Spellforge"><meta property="og:description" content="The number of spells you can build has 203 digits. Play free in the browser, on Windows or on Android."><meta property="og:image" content="https://ghanemla.github.io/spellforge-game/images/fight.png">
 <style>
 @font-face{font-family:Jersey;src:url(images/jersey.woff2);font-display:swap}
 @font-face{font-family:Alegreya;src:url(images/alegreya.woff2);font-display:swap}
@@ -31,7 +31,7 @@ img,video,.run{image-rendering:pixelated}
 .top p{font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.35;color:#fff;max-width:34rem;text-shadow:0 1px 6px #000}
 .go{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin-top:1.4rem}.go a:not(.b){color:#fff}
 .number{background:var(--deep)}
-.wall{margin-top:2rem;font-size:clamp(1.75rem,5.35vw,5rem);line-height:.92;display:flex;flex-wrap:wrap;column-gap:.12em;font-variant-numeric:tabular-nums;color:var(--gold)}
+.wall{margin-top:2rem;font-size:clamp(1.95rem,5.9vw,5.6rem);line-height:.92;display:flex;flex-wrap:wrap;column-gap:.12em;font-variant-numeric:tabular-nums;color:var(--gold)}
 @supports (background-clip:text) or (-webkit-background-clip:text){.wall{background:linear-gradient(172deg,#ffe9b0,var(--gold) 22%,var(--ember) 48%,#d1489a 68%,var(--violet) 84%,var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}}
 .wall i{font-style:normal}
 .number .than{font-size:1.35rem;max-width:44rem;margin-top:2rem}
@@ -65,8 +65,8 @@ footer{padding:1.6rem var(--side) calc(1.6rem + env(safe-area-inset-bottom));fon
 <main>
 <section class="number">
 <h2>This is how many spells you can build</h2>
-<div class="wall" id="wall" role="img" aria-label="About 4.62 times 10 to the power of 269. A number with 270 digits."><i>461,</i><i>946,</i><i>425,</i><i>954,</i><i>395,</i><i>571,</i><i>698,</i><i>264,</i><i>952,</i><i>139,</i><i>478,</i><i>686,</i><i>653,</i><i>321,</i><i>605,</i><i>768,</i><i>435,</i><i>625,</i><i>355,</i><i>673,</i><i>679,</i><i>027,</i><i>483,</i><i>314,</i><i>166,</i><i>435,</i><i>136,</i><i>330,</i><i>131,</i><i>028,</i><i>994,</i><i>409,</i><i>093,</i><i>833,</i><i>807,</i><i>311,</i><i>539,</i><i>099,</i><i>659,</i><i>897,</i><i>823,</i><i>604,</i><i>585,</i><i>076,</i><i>511,</i><i>802,</i><i>960,</i><i>046,</i><i>944,</i><i>755,</i><i>342,</i><i>900,</i><i>169,</i><i>956,</i><i>560,</i><i>668,</i><i>264,</i><i>624,</i><i>365,</i><i>902,</i><i>821,</i><i>924,</i><i>364,</i><i>154,</i><i>240,</i><i>947,</i><i>084,</i><i>972,</i><i>508,</i><i>603,</i><i>721,</i><i>262,</i><i>970,</i><i>260,</i><i>051,</i><i>203,</i><i>137,</i><i>445,</i><i>894,</i><i>373,</i><i>584,</i><i>214,</i><i>255,</i><i>427,</i><i>027,</i><i>536,</i><i>960,</i><i>099,</i><i>728,</i><i>672</i></div>
-<p class="than">Counted exactly, by the game’s own rules, with up to fifteen spells linked together. The number has 270 digits. The number of atoms in the visible universe has about 80.</p>
+<div class="wall" id="wall" role="img" aria-label="About 2.26 times 10 to the power of 202. A number with 203 digits."><i>22,</i><i>580,</i><i>583,</i><i>615,</i><i>877,</i><i>599,</i><i>636,</i><i>317,</i><i>988,</i><i>926,</i><i>632,</i><i>111,</i><i>850,</i><i>810,</i><i>141,</i><i>395,</i><i>185,</i><i>262,</i><i>724,</i><i>506,</i><i>331,</i><i>641,</i><i>336,</i><i>801,</i><i>449,</i><i>748,</i><i>988,</i><i>181,</i><i>140,</i><i>392,</i><i>255,</i><i>693,</i><i>745,</i><i>490,</i><i>362,</i><i>519,</i><i>102,</i><i>450,</i><i>330,</i><i>119,</i><i>878,</i><i>291,</i><i>018,</i><i>469,</i><i>997,</i><i>640,</i><i>718,</i><i>362,</i><i>443,</i><i>463,</i><i>559,</i><i>173,</i><i>985,</i><i>853,</i><i>346,</i><i>066,</i><i>303,</i><i>545,</i><i>382,</i><i>785,</i><i>771,</i><i>168,</i><i>118,</i><i>014,</i><i>473,</i><i>777,</i><i>324,</i><i>081</i></div>
+<p class="than">Counted exactly, by the game’s own rules: up to fifteen spells linked together, within the 90 threads a grown character can hold. The number has 203 digits. The number of atoms in the visible universe has about 80.</p>
 </section>
 <section class="counts">
 <h2>And it does not stop at spells</h2>
