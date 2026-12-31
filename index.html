@@ -3,47 +3,99 @@
 <head>
 <meta charset="utf-8">
 <title>Spellforge</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Build your own spells and take them into a ruined library. Play free in the browser, on Windows or on Android.">
-<meta name="theme-color" content="#121015">
+<meta name="theme-color" content="#0f0b16">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
-<meta property="og:title" content="Spellforge"><meta property="og:description" content="Build your own spells and take them into a ruined library."><meta property="og:image" content="https://ghanemla.github.io/spellforge-game/images/fight.png">
+<meta property="og:title" content="Spellforge"><meta property="og:description" content="The number of spells you can build has 270 digits. Play free in the browser, on Windows or on Android."><meta property="og:image" content="https://ghanemla.github.io/spellforge-game/images/fight.png">
 <style>
 @font-face{font-family:Jersey;src:url(images/jersey.woff2);font-display:swap}
 @font-face{font-family:Alegreya;src:url(images/alegreya.woff2);font-display:swap}
+:root{--ink:#0f0b16;--deep:#1a1326;--line:#3b2d4f;--text:#d8cde0;--pale:#f6ead0;--gold:#f0b64c;--ember:#ec6a3a;--violet:#a56bf0;--ice:#79b8f2;--side:max(clamp(1.1rem,5vw,5rem),env(safe-area-inset-left),env(safe-area-inset-right))}
 *{box-sizing:border-box}
-body{margin:0;background:#121015;color:#d9ccb1;font:1.2rem/1.5 Alegreya,Georgia,serif}
-main{max-width:62rem;margin:0 auto;padding:clamp(1.5rem,5vw,4rem) max(1.1rem,env(safe-area-inset-left)) 3rem}
-h1,h2,.b{font-family:Jersey,sans-serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(3.4rem,13vw,6.5rem);color:#ecdfc2}
-h2{font-size:2.1rem;color:#d4ac5c;margin:3rem 0 .8rem}
-p{margin:.6rem 0;max-width:38rem}
-img{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid #8b6f42}
-.b{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:.4rem 1.4rem;font-size:1.6rem;text-decoration:none;color:#ecdfc2;background:#2e2930;border:2px solid #8b6f42}
-.b.play{background:#d4ac5c;border-color:#ecdfc2;color:#121015;font-size:2rem;margin:1rem 0 2rem;padding:.5rem 2.4rem}
-.b:hover{border-color:#ecdfc2}.b:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.get{border-top:1px solid #4d4234;padding:1.1rem 0;display:grid;grid-template-columns:1fr auto;gap:.4rem 1.5rem;align-items:center}
-.get p{margin:0}.get strong{font:400 1.5rem/1.2 Jersey,sans-serif;color:#ecdfc2}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem}
-a{color:#d4ac5c}footer{margin-top:3rem;border-top:1px solid #4d4234;padding-top:1rem;font-size:1rem;color:#a1947c}
-@media(max-width:620px){.get,.shots{grid-template-columns:1fr}.get .b,.b.play{width:100%}}
+body{margin:0;background:var(--ink);color:var(--text);font:1.2rem/1.5 Alegreya,Georgia,serif;overflow-x:hidden}
+h1,h2,.b,dt,.wall,li b,.get strong{font-family:Jersey,sans-serif;font-weight:400}
+h1,h2,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1{font-size:clamp(4.4rem,17vw,12rem);line-height:.8;color:var(--pale);text-shadow:0 .04em 0 #0008}
+h2{font-size:clamp(2.4rem,6vw,4.2rem);line-height:.95;color:var(--pale);text-wrap:balance}
+section{padding:clamp(3.5rem,9vw,7rem) var(--side)}
+section>p{max-width:38rem;margin-top:.9rem}
+img,video,.run{image-rendering:pixelated}
+.b{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:.35rem 1.4rem;font-size:1.6rem;line-height:1;text-decoration:none;color:var(--pale);background:#2a2039;border:2px solid var(--violet)}
+.b:hover{background:#3a2b52}.b.play{background:var(--gold);border-color:#ffe2a0;color:#1a1008;font-size:clamp(1.8rem,5vw,2.3rem);padding:.6rem 2rem}.b.play:hover{background:#ffd076}
+.b:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}a{color:var(--gold)}
+.top{position:relative;min-height:min(100svh,60rem);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(1.6rem,5vw,3.5rem);overflow:hidden}
+.top video{position:absolute;inset:-13% 0 auto;width:100%;height:100%;object-fit:cover}
+.top:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink) 2%,#0f0b16cc 26%,#0f0b1600 66%)}
+.top>*:not(video){position:relative;z-index:1}
+.top p{font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.35;color:#fff;max-width:34rem;text-shadow:0 1px 6px #000}
+.go{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin-top:1.4rem}.go a:not(.b){color:#fff}
+.number{background:var(--deep)}
+.wall{margin-top:2rem;font-size:clamp(1.75rem,5.35vw,5rem);line-height:.92;display:flex;flex-wrap:wrap;column-gap:.12em;font-variant-numeric:tabular-nums;color:var(--gold)}
+@supports (background-clip:text) or (-webkit-background-clip:text){.wall{background:linear-gradient(172deg,#ffe9b0,var(--gold) 22%,var(--ember) 48%,#d1489a 68%,var(--violet) 84%,var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}}
+.wall i{font-style:normal}
+.number .than{font-size:1.35rem;max-width:44rem;margin-top:2rem}
+.counts{padding-top:clamp(2.5rem,6vw,4.5rem)}
+dl>div{padding:1.1rem 0;border-top:1px solid var(--line)}dl>div:last-child{border-bottom:1px solid var(--line)}
+dt{font-size:clamp(1.9rem,5.6vw,3.6rem);line-height:.95;color:var(--gold)}dl>div:last-child dt{font-size:clamp(1.5rem,3.6vw,2.5rem)}dd{margin-top:.25rem}
+.small{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1.6rem 1rem;margin-top:2.4rem;line-height:1.2}.small b{display:block;font-size:2.8rem;line-height:.95;color:var(--pale)}
+.mages{background:linear-gradient(#1a1326,#2a1a35)}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6rem 1.2rem;margin-top:2.6rem;text-align:center;line-height:1.25}
+.cast li{display:flex;flex-direction:column;align-items:center}.cast b,.bosses b{font-size:1.65rem;line-height:1.05;color:var(--pale);margin-top:.5rem}.cast li>span:last-child{color:#b9a9c8;font-size:1.08rem;max-width:15rem}
+.run{--z:3;margin-top:calc((53 - var(--h))*var(--z)*1px);width:calc(var(--w)*var(--z)*1px);height:calc(var(--h)*var(--z)*1px);background-size:calc(var(--w)*8*var(--z)*1px) auto;animation:run .62s steps(8) infinite}
+@keyframes run{to{background-position-x:calc(var(--w)*-8*var(--z)*1px)}}
+.bosses ul{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 1rem;margin-top:2.6rem;text-align:center}
+.bosses li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.bosses img{width:calc(var(--w)*3px);max-width:100%;height:auto}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2.2rem}figure{margin:0}.shots img{display:block;width:100%;height:auto;border:2px solid var(--line)}figcaption{margin-top:.5rem;font-size:1.1rem}
+.play-it{background:var(--deep)}
+.get{border-top:1px solid var(--line);padding:1.2rem 0;display:grid;grid-template-columns:1fr auto;gap:.5rem 1.5rem;align-items:center}.get:first-of-type{margin-top:2rem}.get p{max-width:42rem}.get strong{font-size:1.7rem;line-height:1.1;color:var(--pale)}
+footer{padding:1.6rem var(--side) calc(1.6rem + env(safe-area-inset-bottom));font-size:1rem;color:#a797b6}
+@media(max-width:860px){.cast{grid-template-columns:repeat(2,1fr)}.run{--z:2.5}}
+@media(max-width:620px){.shots,.get{grid-template-columns:1fr}.get .b{width:100%}.bosses ul{grid-template-columns:1fr 1fr;gap:2.2rem .8rem}.bosses img{width:calc(var(--w)*1.7px)}.cast{gap:2rem .6rem}.run{--z:2}.cast b,.bosses b{font-size:1.4rem}.go .b{width:100%}}
+@media(prefers-reduced-motion:reduce){.run{animation:none}}
 </style>
 </head>
-<body><main>
+<body>
+<section class="top">
+<video id="film" src="images/fight.mp4" poster="images/fight.png" autoplay muted loop playsinline aria-label="A mage fighting enemies in pixel art chambers"></video>
 <h1>Spellforge</h1>
-<p>Build your own spells from runes, take them down into a ruined library, and see how deep you get. If you fall, you lose what you found. If you go home in time, you keep it.</p>
-<a class="b play" id="play" href="play/">Play in the browser</a>
-<img src="images/fight.png" width="1280" height="720" alt="A mage casting spells at enemies in a pixel art chamber">
-<h2>Install it</h2>
+<p>Build your own spells, take them down into a ruined library, and see how deep you get. If you fall, you lose what you found.</p>
+<div class="go"><a class="b play" id="play" href="play/">Play in the browser</a><a href="#get">Get it for Android or Windows</a></div>
+</section>
+<main>
+<section class="number">
+<h2>This is how many spells you can build</h2>
+<div class="wall" id="wall" role="img" aria-label="About 4.62 times 10 to the power of 269. A number with 270 digits."><i>461,</i><i>946,</i><i>425,</i><i>954,</i><i>395,</i><i>571,</i><i>698,</i><i>264,</i><i>952,</i><i>139,</i><i>478,</i><i>686,</i><i>653,</i><i>321,</i><i>605,</i><i>768,</i><i>435,</i><i>625,</i><i>355,</i><i>673,</i><i>679,</i><i>027,</i><i>483,</i><i>314,</i><i>166,</i><i>435,</i><i>136,</i><i>330,</i><i>131,</i><i>028,</i><i>994,</i><i>409,</i><i>093,</i><i>833,</i><i>807,</i><i>311,</i><i>539,</i><i>099,</i><i>659,</i><i>897,</i><i>823,</i><i>604,</i><i>585,</i><i>076,</i><i>511,</i><i>802,</i><i>960,</i><i>046,</i><i>944,</i><i>755,</i><i>342,</i><i>900,</i><i>169,</i><i>956,</i><i>560,</i><i>668,</i><i>264,</i><i>624,</i><i>365,</i><i>902,</i><i>821,</i><i>924,</i><i>364,</i><i>154,</i><i>240,</i><i>947,</i><i>084,</i><i>972,</i><i>508,</i><i>603,</i><i>721,</i><i>262,</i><i>970,</i><i>260,</i><i>051,</i><i>203,</i><i>137,</i><i>445,</i><i>894,</i><i>373,</i><i>584,</i><i>214,</i><i>255,</i><i>427,</i><i>027,</i><i>536,</i><i>960,</i><i>099,</i><i>728,</i><i>672</i></div>
+<p class="than">Counted exactly, by the game’s own rules, with up to fifteen spells linked together. The number has 270 digits. The number of atoms in the visible universe has about 80.</p>
+</section>
+<section class="counts">
+<h2>And it does not stop at spells</h2>
+<dl style="margin-top:2rem"><div><dt>33,<wbr>186,<wbr>334,<wbr>698,<wbr>848,<wbr>769</dt><dd>ways to build one single spell, before you link it to another</dd></div><div><dt>99,<wbr>639,<wbr>796,<wbr>970</dt><dd>more spells you can write yourself, from parts that enemies drop</dd></div><div><dt>675,<wbr>180</dt><dd>passive skills, written as a sentence: when this happens, do that</dd></div><div><dt>141,<wbr>946,<wbr>446</dt><dd>different pieces of equipment</dd></div><div><dt>95,<wbr>707,<wbr>668,<wbr>524,<wbr>879,<wbr>560,<wbr>609,<wbr>239,<wbr>106,<wbr>456,<wbr>397,<wbr>796,<wbr>030,<wbr>328,<wbr>287,<wbr>780,<wbr>864</dt><dd>ways to dress for the next expedition</dd></div></dl>
+<ul class="small"><li><b>203</b> spells</li><li><b>201</b> runes</li><li><b>64</b> reactions</li><li><b>78</b> named fusions</li><li><b>427</b> stars to unlock</li><li><b>100</b> legendary items</li><li><b>62</b> kinds of enemy</li><li><b>36</b> strange encounters</li><li><b>16</b> familiars</li><li><b>18</b> pieces of music</li></ul>
+</section>
+<section class="mages">
+<h2>Eight mages, eight ways to play</h2>
+<ul class="cast"><li><span class="run" style="--w:60;--h:46;background-image:url(images/run-archivist.png)"></span><b>The Archivist</b><span>You were cataloguing the end when it arrived.</span></li><li><span class="run" style="--w:60;--h:47;background-image:url(images/run-gravekeeper.png)"></span><b>The Gravekeeper</b><span>Someone has to stay with them.</span></li><li><span class="run" style="--w:60;--h:50;background-image:url(images/run-astronomer.png)"></span><b>The Astronomer</b><span>The sky answered, once.</span></li><li><span class="run" style="--w:54;--h:47;background-image:url(images/run-bloodmarked.png)"></span><b>The Bloodmarked</b><span>It was only supposed to be a loan.</span></li><li><span class="run" style="--w:44;--h:48;background-image:url(images/run-lamplighter.png)"></span><b>The Lamplighter</b><span>You put the last one out yourself.</span></li><li><span class="run" style="--w:48;--h:44;background-image:url(images/run-chorister.png)"></span><b>The Chorister</b><span>You let the wind sing.</span></li><li><span class="run" style="--w:48;--h:49;background-image:url(images/run-clockkeeper.png)"></span><b>The Clockkeeper</b><span>It was eleven. It is still eleven.</span></li><li><span class="run" style="--w:64;--h:53;background-image:url(images/run-smith.png)"></span><b>The Smith</b><span>You made the locks. All of them.</span></li></ul>
+</section>
+<section class="bosses">
+<h2>Six guardians between you and the bottom</h2>
+<p>Every sixth chamber holds one. Beat it, then go home with everything you found, or go deeper for more. And behind the catalogue there is a shaft that never ends.</p>
+<ul><li><img src="images/boss-cathedral.png" width="94" height="94" style="--w:94" alt="" loading="lazy"><b>The Cathedral That Walks</b></li><li><img src="images/boss-archivist.png" width="74" height="67" style="--w:74" alt="" loading="lazy"><b>The Archivist Without Eyes</b></li><li><img src="images/boss-gardener.png" width="74" height="64" style="--w:74" alt="" loading="lazy"><b>The Gardener</b></li><li><img src="images/boss-winter.png" width="84" height="74" style="--w:84" alt="" loading="lazy"><b>The Long Winter</b></li><li><img src="images/boss-founder.png" width="96" height="94" style="--w:96" alt="" loading="lazy"><b>The Founder</b></li><li><img src="images/boss-omission.png" width="94" height="68" style="--w:94" alt="" loading="lazy"><b>What Was Left Out</b></li></ul>
+</section>
+<section style="padding-top:0">
+<h2>Take a spell apart. Put it back together wrong</h2>
+<div class="shots"><figure><img src="images/loom.png" width="1280" height="720" alt="Runes placed in a circle around a spell" loading="lazy"><figcaption>Change its element and its shape, make it split, and let every hit cast another spell.</figcaption></figure><figure><img src="images/sanctuary.png" width="1280" height="720" alt="The Sanctuary, a hall with a door, bookshelves and lamps" loading="lazy"><figcaption>Come home to the Sanctuary to learn, write and dress for the next way down.</figcaption></figure></div>
+</section>
+<section class="play-it" id="get">
+<h2>Free, without accounts, ads or tracking</h2>
+<p>Works with touch, keyboard and mouse, or a controller. New here? Choose Teach me when you start.</p>
 <div class="get"><p><strong>Android</strong><br>Open the file on your phone or tablet and allow the installation when asked.</p><a class="b" href="downloads/Spellforge-Android.apk" download>Get the APK</a></div>
 <div class="get"><p><strong>Windows 10 and 11</strong><br>If Windows says it does not know the publisher, choose More info, then Run anyway. The installer has no paid certificate. 109 MB.</p><button class="b" id="win" type="button">Get the installer</button></div>
-<div class="get"><p><strong>iPhone, iPad, Mac and Linux</strong><br>Open the browser version, then choose Add to Home Screen or Install in your browser's menu. It works offline after that.</p><a class="b" href="play/">Open it</a></div>
-<h2>New here?</h2>
-<p>Choose Teach me when you start. The lesson covers fighting, making spells and everything else. Touch, keyboard and mouse, and controllers all work.</p>
-<p>There are no accounts, no ads and no tracking. Your save stays on your device, and Settings can export it to move it to another one.</p>
-<div class="shots"><img src="images/loom.png" width="1280" height="720" alt="The Arcane Loom, where runes are placed around a spell" loading="lazy"><img src="images/sanctuary.png" width="1280" height="720" alt="The Sanctuary, the hero's home between expeditions" loading="lazy"></div>
-<footer>Version 1.2.3 in the browser and for Android. The Windows installer is 1.2.0 for now. <a href="FONT_LICENSES.txt">Font licences</a>, <a href="SOUND_LICENSES.txt">sound licences</a></footer>
+<div class="get"><p><strong>iPhone, iPad, Mac and Linux</strong><br>Open the browser version, then choose Add to Home Screen or Install in your browser’s menu. It works offline after that.</p><a class="b" href="play/">Open it</a></div>
+<p>Your save stays on your device. Settings can export it, to move it to another one.</p>
+</section>
 </main>
+<footer>Version 1.2.3 in the browser and for Android. The Windows installer is 1.2.0 for now. <a href="FONT_LICENSES.txt">Font licences</a>, <a href="SOUND_LICENSES.txt">sound licences</a></footer>
 <script>
 // Someone who played before has the game saved in the browser. Version 1.1.0 and older open that copy even after an update, so it is renewed from here.
 const play = document.getElementById('play'), fresh = (async () => {
@@ -67,6 +119,14 @@ win.onclick = async () => {
   } catch { win.textContent = 'Failed, try again'; }
   win.disabled = false;
 };
+
+// The film stands still for people who asked for less motion, and does not load for those who save data.
+const film = document.getElementById('film'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; if (calm || navigator.connection?.saveData) { film.removeAttribute('autoplay'); film.pause(); film.removeAttribute('src'); film.load(); }
+// The digits roll once, and settle from the left.
+const cells = [...document.querySelectorAll('#wall i')], real = cells.map((q) => q.textContent);
+if (!calm && 'IntersectionObserver' in window) new IntersectionObserver((e, me) => {
+  if (!e[0].isIntersecting) return; me.disconnect(); const from = performance.now(), roll = (now) => { const done = (now - from) / 1500 * cells.length; cells.forEach((q, i) => { q.textContent = i < done ? real[i] : real[i].replace(/\d/g, () => Math.random() * 10 | 0); }); if (done < cells.length) requestAnimationFrame(roll); }; requestAnimationFrame(roll);
+}, { threshold: 0.15 }).observe(document.getElementById('wall'));
 </script>
 </body>
 </html>
