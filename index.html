@@ -130,7 +130,7 @@ footer{padding:1.6rem var(--side) calc(1.6rem + env(safe-area-inset-bottom));fon
 <p>Your save stays on your device. Settings can export it, to move it to another one.</p>
 </section>
 </main>
-<footer>Version 2.0.2. <a href="FONT_LICENSES.txt">Font licences</a>, <a href="SOUND_LICENSES.txt">sound licences</a></footer>
+<footer>Version 2.0.3. <a href="FONT_LICENSES.txt">Font licences</a>, <a href="SOUND_LICENSES.txt">sound licences</a></footer>
 <script>
 // Someone who played before has the game saved in the browser. Version 1.1.0 and older open that copy even after an update, so it is renewed from here.
 const play = document.getElementById('play'), fresh = (async () => {
@@ -140,13 +140,13 @@ const play = document.getElementById('play'), fresh = (async () => {
 play.onclick = async (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const t = setTimeout(() => { play.textContent = 'Updating'; }, 300); await Promise.race([fresh, new Promise((ok) => setTimeout(ok, 20000))]); clearTimeout(t); play.textContent = 'Play in the browser'; location.href = play.href; };
 
 // GitHub takes no file over 100 MB, so the installer lies here in parts. They are joined in the browser and checked before they are saved.
-const PARTS = 3, SIZE = 116685411, SHA = '27e1fc08dc6b2b0a42eb082838e5966a60cddfcfbe4bb3fc094b64e34ea3940e';
+const PARTS = 3, SIZE = 116686312, SHA = 'ebaf583c43e91fb542af3bff7b31d409c8510053e91241e88d0d8f3962f8d886';
 for (const win of document.querySelectorAll('[data-win]')) win.onclick = async () => {
   win.disabled = true; let got = 0;
   try {
     const all = new Uint8Array(SIZE);
     for (let i = 0; i < PARTS; i++) {
-      const r = await fetch('downloads/The-Unread-Windows-Setup.part' + i + '?v=2.0.2'); if (!r.ok) throw 0;
+      const r = await fetch('downloads/The-Unread-Windows-Setup.part' + i + '?v=2.0.3'); if (!r.ok) throw 0;
       for (const d = r.body.getReader(); ;) { const { done, value } = await d.read(); if (done) break; all.set(value, got); got += value.length; win.textContent = Math.floor(got / SIZE * 100) + '%'; }
     }
     const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', all))].map((b) => b.toString(16).padStart(2, '0')).join(''); if (h !== SHA) throw 0;
